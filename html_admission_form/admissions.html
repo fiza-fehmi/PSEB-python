@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admission Form</title>
+    <style>
+        body {
+            background-color: #edf5f0;
+            font-family: Arial, sans-serif;
+        }
+
+        form {
+            background-color: white;
+            max-width: 800px;
+            margin: 30px auto;
+            padding: 25px;
+            border: 2px solid #1b6b45;
+            border-radius: 10px;
+        }
+
+        h1, h3 {
+            color: #1b6b45;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        h3 {
+            border-bottom: 2px solid #d4a63c;
+            padding-bottom: 5px;
+        }
+
+        input, select, textarea {
+            display: block;
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            margin-bottom: 15px;
+            box-sizing: border-box;
+        }
+
+        input[type="radio"] {
+            display: inline;
+            width: auto;
+        }
+
+        .half {
+            display: inline-block;
+            width: 49%;
+            vertical-align: top;
+        }
+
+        button {
+            background-color: #1b6b45;
+            color: white;
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            background-color: #0f4a2e;
+        }
+    </style>
+</head>
+<body>
+    <form action="./submitted.html" method="get">
+        <h1>Student Admission Form</h1>
+
+        <h3>Personal Information</h3>
+
+        <div class="half">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" name="name" required>
+        </div>
+        <div class="half">
+            <label for="father">Father's/Guardian's Name</label>
+            <input type="text" id="father" name="father" required>
+        </div>
+        <div class="half">
+            <label for="dob">Date of Birth</label>
+            <input type="date" id="dob" name="dob" required>
+        </div>
+        <div class="half">
+            <p>Gender:
+                <input type="radio" id="male" name="gender" value="male" required>
+                <label for="male">Male</label>
+                <input type="radio" id="female" name="gender" value="female">
+                <label for="female">Female</label>
+            </p>
+        </div>
+        <div class="half">
+            <label for="cnic">CNIC / B-Form Number</label>
+            <input type="text" id="cnic" name="cnic" placeholder="12345-1234567-1" pattern="[0-9]{5}-[0-9]{7}-[0-9]" required>
+        </div>
+
+        <h3>Contact Information</h3>
+
+        <div class="half">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" required>
+        </div>
+        <div class="half">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone" placeholder="03XX-XXXXXXX" required>
+        </div>
+
+        <label for="address">Home Address</label>
+        <textarea id="address" name="address" rows="3" required></textarea>
+
+        <h3>Academic Information</h3>
+
+        <div class="half">
+            <label for="program">Program</label>
+            <select id="program" name="program" required>
+                <option value="">Select a program</option>
+                <option>BS Computer Science</option>
+                <option>BS Information Technology</option>
+                <option>BS English</option>
+                <option>BS Mathematics</option>
+            </select>
+        </div>
+        <div class="half">
+            <label for="marks">Intermediate Marks</label>
+            <input type="number" id="marks" name="marks" min="0" required>
+        </div>
+
+        <h3>Documents</h3>
+
+        <div class="half">
+            <label for="photo">Profile Picture</label>
+            <input type="file" id="photo" name="photo" accept="image/*" required>
+        </div>
+        <div class="half">
+            <label for="front">CNIC / B-Form Front Side</label>
+            <input type="file" id="front" name="front" accept="image/*" required>
+        </div>
+        <div class="half">
+            <label for="back">CNIC / B-Form Back Side</label>
+            <input type="file" id="back" name="back" accept="image/*" required>
+        </div>
+
+        <button type="submit">Submit Application</button>
+    </form>
+</body>
+</html>
